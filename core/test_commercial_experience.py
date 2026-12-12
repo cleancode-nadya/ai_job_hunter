@@ -1,0 +1,119 @@
+
+import unittest
+
+from analyzer import detect_commercial_experience
+
+
+class TestCommercialExperience(unittest.TestCase):
+
+    def test_required_commercial_experience(self):
+        data = {
+            "description": "Требуется коммерческий опыт от 2 лет."
+        }
+
+        status, evidence = detect_commercial_experience(data)
+
+        self.assertEqual(status, "required")
+        self.assertTrue(evidence)
+
+    def test_preferred_commercial_experience(self):
+        data = {
+            "description": (
+                "Опыт коммерческой разработки будет преимуществом."
+            )
+        }
+
+        status, evidence = detect_commercial_experience(data)
+
+        self.assertEqual(status, "preferred")
+        self.assertTrue(evidence)
+
+    def test_commercial_experience_not_required(self):
+        data = {
+            "description": "Коммерческий опыт не обязателен."
+        }
+
+        status, evidence = detect_commercial_experience(data)
+
+        self.assertEqual(status, "not_required")
+        self.assertTrue(evidence)
+
+    def test_lack_of_commercial_experience_is_not_obstacle(self):
+        data = {
+            "description": (
+                "Отсутствие коммерческого опыта не является препятствием."
+            )
+        }
+
+        status, evidence = detect_commercial_experience(data)
+
+        self.assertEqual(status, "not_required")
+        self.assertTrue(evidence)
+
+    def test_python_experience_is_not_commercial_experience(self):
+        data = {
+            "description": "Опыт Python от 3 лет."
+        }
+
+        status, evidence = detect_commercial_experience(data)
+
+        self.assertEqual(status, "unknown")
+        self.assertEqual(evidence, "")
+
+    def test_development_experience_is_not_commercial_experience(self):
+        data = {
+            "description": "Опыт разработки от 3 лет."
+        }
+
+        status, evidence = detect_commercial_experience(data)
+
+        self.assertEqual(status, "unknown")
+        self.assertEqual(evidence, "")
+
+    def test_commercial_experience_is_welcome(self):
+        data = {
+            "description": "Коммерческий опыт приветствуется."
+        }
+
+        status, evidence = detect_commercial_experience(data)
+
+        self.assertEqual(status, "preferred")
+        self.assertTrue(evidence)
+
+    def test_commercial_experience_without_clear_requirement(self):
+        data = {
+            "description": "Опыт коммерческой разработки от 2 лет."
+        }
+
+        status, evidence = detect_commercial_experience(data)
+
+        self.assertEqual(status, "unknown")
+        self.assertEqual(evidence, "")
+
+    def test_commercial_projects_are_explicitly_required(self):
+        data = {
+            "description": (
+                "Обязателен опыт работы с коммерческими проектами."
+            )
+        }
+
+        status, evidence = detect_commercial_experience(data)
+
+        self.assertEqual(status, "required")
+        self.assertTrue(evidence)
+
+    def test_commercial_experience_is_desirable_but_not_required(self):
+        data = {
+            "description": (
+                "Коммерческий опыт желателен, но не обязателен."
+            )
+        }
+
+        status, evidence = detect_commercial_experience(data)
+
+        self.assertEqual(status, "not_required")
+        self.assertTrue(evidence)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
