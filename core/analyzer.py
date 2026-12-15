@@ -1,3 +1,4 @@
+import math
 import json
 import os
 import re
@@ -789,7 +790,11 @@ def validate_result(result, data):
 
     score = result["match_score"]
 
-    if isinstance(score, bool) or not isinstance(score, (int, float)):
+    if (
+            isinstance(score, bool)
+            or not isinstance(score, (int, float))
+            or not math.isfinite(score)
+    ):
         score = 0
 
     result["match_score"] = max(0, min(100, int(score)))

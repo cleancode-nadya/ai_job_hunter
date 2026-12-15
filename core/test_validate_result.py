@@ -40,6 +40,26 @@ def make_data():
 
 class TestValidateResult(unittest.TestCase):
 
+    def test_nan_match_score(self):
+        """NaN должен безопасно преобразоваться в нулевую оценку."""
+
+        result = make_result()
+        result["match_score"] = float("nan")
+
+        validated = validate_result(result, make_data())
+
+        self.assertEqual(validated["match_score"], 0)
+
+    def test_infinity_match_score(self):
+        """Infinity должен безопасно преобразоваться в нулевую оценку."""
+
+        result = make_result()
+        result["match_score"] = float("inf")
+
+        validated = validate_result(result, make_data())
+
+        self.assertEqual(validated["match_score"], 0)
+
     def test_invalid_match_score(self):
         """Некорректная оценка должна стать нулём."""
 
