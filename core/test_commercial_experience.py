@@ -153,6 +153,18 @@ class TestCommercialExperience(unittest.TestCase):
         self.assertEqual(status, "not_required")
         self.assertTrue(evidence)
 
+    def test_explicit_required_overrides_preferred_mention(self):
+        data = {
+            "description": (
+                "Коммерческий опыт приветствуется. "
+                "Обязателен опыт работы с коммерческими проектами."
+            )
+        }
+
+        status, evidence = detect_commercial_experience(data)
+
+        self.assertEqual(status, "required")
+        self.assertTrue(evidence)
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
