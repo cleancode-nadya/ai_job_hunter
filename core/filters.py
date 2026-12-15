@@ -1,4 +1,11 @@
-
+import re
+def contains_keyword(text, keyword):
+    pattern = (
+        r"(?<!\w)"
+        + re.escape(keyword)
+        + r"(?!\w)"
+    )
+    return re.search(pattern, text) is not None
 def check_job(job):
     """
     Предварительно проверяет вакансию по названию
@@ -75,14 +82,14 @@ def check_job(job):
     )
 
     excluded = any(
-        keyword in title
-        for keyword in excluded_keywords
-    )
+    contains_keyword(title, keyword)
+    for keyword in excluded_keywords
+)
 
     seniority_match = any(
-        keyword in title
-        for keyword in seniority_keywords
-    )
+    contains_keyword(title, keyword)
+    for keyword in seniority_keywords
+)
 
     # Получаем формат работы из структуры вакансии.
     conditions = job.get("conditions", {})

@@ -3,10 +3,22 @@
 
 import unittest
 
-from filters import check_job, filter_jobs
+from core.filters import check_job, filter_jobs
 
 
 class TestJobFilters(unittest.TestCase):
+
+    def test_leading_word_does_not_trigger_lead_exclusion(self):
+        """Слово Leading не должно считаться должностью Lead."""
+        vacancy = self.make_vacancy(
+            "Python Developer - Leading Fintech",
+            ["Remote"]
+        )
+
+        result = check_job(vacancy)
+
+        self.assertFalse(result["seniority_match"])
+        self.assertTrue(result["eligible_for_analysis"])
 
     def make_vacancy(self, title, work_format):
         return {
