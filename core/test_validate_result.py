@@ -213,6 +213,23 @@ class TestValidateResult(unittest.TestCase):
             ["Python", "123", "4.5"]
         )
 
+    def test_nested_list_items_are_removed(self):
+        """Вложенные списки и словари не должны попадать в навыки."""
+
+        result = make_result()
+        result["missing_skills"] = [
+            "Python",
+            ["Django", "Flask"],
+            {"skill": "Redis"},
+            "PostgreSQL",
+        ]
+
+        validated = validate_result(result, make_data())
+
+        self.assertEqual(
+            validated["missing_skills"],
+            ["Python", "PostgreSQL"]
+        )
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
