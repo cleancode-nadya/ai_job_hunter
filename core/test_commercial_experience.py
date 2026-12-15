@@ -6,6 +6,19 @@ from analyzer import detect_commercial_experience
 
 class TestCommercialExperience(unittest.TestCase):
 
+    def test_conflicting_commercial_experience_requirements(self):
+        data = {
+            "description": (
+                "Коммерческий опыт не обязателен, "
+                "но требуется опыт коммерческой разработки от 2 лет."
+            )
+        }
+
+        status, evidence = detect_commercial_experience(data)
+
+        self.assertEqual(status, "unknown")
+        self.assertEqual(evidence, "")
+
     def test_required_commercial_experience(self):
         data = {
             "description": "Требуется коммерческий опыт от 2 лет."
