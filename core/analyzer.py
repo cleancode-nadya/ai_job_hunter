@@ -831,7 +831,7 @@ def validate_result(result, data):
         result[field] = [
             str(item).strip()
             for item in result[field]
-            if str(item).strip()
+            if item is not None and str(item).strip()
         ]
 
     source = normalize_text(

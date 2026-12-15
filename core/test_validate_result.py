@@ -40,6 +40,25 @@ def make_data():
 
 class TestValidateResult(unittest.TestCase):
 
+    def test_empty_and_none_list_items_are_removed(self):
+        """None и пустые элементы должны удаляться из списков."""
+
+        result = make_result()
+        result["missing_skills"] = [
+            "Python",
+            None,
+            "",
+            "   ",
+            "Django",
+        ]
+
+        validated = validate_result(result, make_data())
+
+        self.assertEqual(
+            validated["missing_skills"],
+            ["Python", "Django"]
+        )
+
     def test_nan_match_score(self):
         """NaN должен безопасно преобразоваться в нулевую оценку."""
 
