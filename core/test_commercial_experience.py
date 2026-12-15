@@ -6,6 +6,19 @@ from analyzer import detect_commercial_experience
 
 class TestCommercialExperience(unittest.TestCase):
 
+    def test_preferred_english_does_not_make_commercial_experience_desirable(self):
+        data = {
+            "description": (
+                "Коммерческий опыт. "
+                "Желательно знание английского языка."
+            )
+        }
+
+        status, evidence = detect_commercial_experience(data)
+
+        self.assertEqual(status, "unknown")
+        self.assertEqual(evidence, "")
+
     def test_python_years_do_not_make_commercial_experience_required(self):
         data = {
             "description": (
