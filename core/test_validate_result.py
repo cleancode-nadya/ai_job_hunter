@@ -153,6 +153,24 @@ class TestValidateResult(unittest.TestCase):
             "unknown"
         )
 
+    def test_evidence_not_found_in_source(self):
+        """Evidence, отсутствующее в источнике, должно сбрасывать статус."""
+
+        result = make_result()
+        result["remote_from_russia"] = "yes"
+        result["remote_from_russia_evidence"] = "Работа из любой точки мира"
+
+        validated = validate_result(result, make_data())
+
+        self.assertEqual(
+            validated["remote_from_russia"],
+            "unknown"
+        )
+        self.assertEqual(
+            validated["remote_from_russia_evidence"],
+            ""
+        )
+
     def test_invalid_skills_type(self):
         """Вместо списка навыков пришла строка."""
 
