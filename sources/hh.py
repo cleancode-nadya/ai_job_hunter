@@ -1,4 +1,4 @@
-
+from config import TARGET_POSITIONS
 from playwright.sync_api import sync_playwright
 from urllib.parse import quote_plus
 from pathlib import Path
@@ -19,14 +19,7 @@ def get_vacancies(per_page=10):
     Возвращает список словарей с данными о вакансиях.
     """
 
-    search_queries = [
-        "Junior Python Developer",
-        "Python Backend Developer",
-        "Django Developer",
-        "Django REST Framework Developer",
-        "Junior Backend Developer",
-        "Python Developer",
-    ]
+    search_queries = TARGET_POSITIONS
 
     all_vacancies = []
     seen_vacancy_ids = set()

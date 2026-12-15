@@ -6,7 +6,7 @@ TARGET_POSITIONS = [
     "Junior Python Developer",
     "Python Backend Developer",
     "Django Developer",
-    "DRF Developer",
+    "Django REST Framework Developer",
     "Junior Backend Developer",
     "Python Developer",
 ]

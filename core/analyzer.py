@@ -3,6 +3,7 @@ import os
 import re
 from pathlib import Path
 
+from config import AUTO_APPLY_SCORE, REVIEW_SCORE
 from json_repair import repair_json
 from dotenv import load_dotenv
 from gigachat import GigaChat
@@ -1505,10 +1506,10 @@ def determine_decision(result, role_status):
     except (TypeError, ValueError):
         return "review"
 
-    if score >= 80:
+    if score >= AUTO_APPLY_SCORE:
         return "apply"
 
-    if score >= 70:
+    if score >= REVIEW_SCORE:
         return "review"
 
     return "skip"
