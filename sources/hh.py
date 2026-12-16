@@ -1,4 +1,4 @@
-from config import TARGET_POSITIONS
+from config import TARGET_POSITIONS, REMOTE_ONLY_PRIORITY
 from playwright.sync_api import sync_playwright
 from urllib.parse import quote_plus
 from pathlib import Path
@@ -6,6 +6,16 @@ import json
 import time
 import re
 
+def prioritize_remote_vacancies(vacancies):
+    """Перемещает удалённые вакансии в начало списка."""
+
+    def is_not_remote(vacancy):
+        conditions = vacancy.get("conditions") or {}
+        work_formats = conditions.get("work_format") or []
+
+        return "Удалённо" not in work_formats
+
+    return sorted(vacancies, key=is_not_remote)
 
 def get_vacancies(per_page=10):
     """
@@ -13,8 +23,9 @@ def get_vacancies(per_page=10):
 
     Условия поиска:
     - Россия;
-    - удалённая работа;
-    - поиск по названиям целевых должностей.
+    - все форматы работы;
+    - поиск по названиям целевых должностей;
+    - удалённая работа имеет приоритет при сортировке.
 
     Возвращает список словарей с данными о вакансиях.
     """
@@ -43,7 +54,6 @@ def get_vacancies(per_page=10):
                     "https://hh.ru/search/vacancy?"
                     f"text={quote_plus(search_text)}"
                     "&search_field=name"
-                    "&schedule=remote"
                     "&area=113"
                     "&order_by=publication_time"
                     f"&items_on_page={per_page}"
@@ -313,6 +323,15 @@ def get_vacancies(per_page=10):
 
         finally:
             browser.close()
+
+    # -------------------------------------------------
+    # ПРИОРИТЕТ УДАЛЁННЫХ ВАКАНСИЙ
+    # -------------------------------------------------
+
+    if REMOTE_ONLY_PRIORITY:
+        all_vacancies = prioritize_remote_vacancies(all_vacancies)
+
+        print("\nУдалённые вакансии перемещены в начало списка.")
 
     # -------------------------------------------------
     # ШАГ 3. Сохраняем результат в JSON
