@@ -55,6 +55,17 @@ class TestCommercialExperience(unittest.TestCase):
         self.assertEqual(status, "required")
         self.assertTrue(evidence)
 
+    def test_required_evidence_contains_requirement_marker(self):
+        data = {
+            "description": "Требуется коммерческий опыт от 2 лет."
+        }
+
+        status, evidence = detect_commercial_experience(data)
+
+        self.assertEqual(status, "required")
+        self.assertIn("коммерческий опыт", evidence.lower())
+        self.assertIn("требуется", evidence.lower())
+
     def test_preferred_commercial_experience(self):
         data = {
             "description": (
@@ -67,6 +78,19 @@ class TestCommercialExperience(unittest.TestCase):
         self.assertEqual(status, "preferred")
         self.assertTrue(evidence)
 
+    def test_preferred_evidence_contains_preference_marker(self):
+        data = {
+            "description": (
+                "Опыт коммерческой разработки будет преимуществом."
+            )
+        }
+
+        status, evidence = detect_commercial_experience(data)
+
+        self.assertEqual(status, "preferred")
+        self.assertIn("коммерческой разработки", evidence.lower())
+        self.assertIn("преимуществом", evidence.lower())
+
     def test_commercial_experience_not_required(self):
         data = {
             "description": "Коммерческий опыт не обязателен."
@@ -76,6 +100,17 @@ class TestCommercialExperience(unittest.TestCase):
 
         self.assertEqual(status, "not_required")
         self.assertTrue(evidence)
+
+    def test_not_required_evidence_contains_negation_marker(self):
+        data = {
+            "description": "Коммерческий опыт не обязателен."
+        }
+
+        status, evidence = detect_commercial_experience(data)
+
+        self.assertEqual(status, "not_required")
+        self.assertIn("коммерческий опыт", evidence.lower())
+        self.assertIn("не обязателен", evidence.lower())
 
     def test_lack_of_commercial_experience_is_not_obstacle(self):
         data = {
@@ -165,6 +200,7 @@ class TestCommercialExperience(unittest.TestCase):
 
         self.assertEqual(status, "required")
         self.assertTrue(evidence)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
